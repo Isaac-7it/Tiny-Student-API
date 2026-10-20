@@ -131,7 +131,21 @@ STUDENTS = [
     }
 ]
 
-@app.get('/{firstname}')
+@app.get('/{firstname}/')
+async def get_student_by_firstname_and_matric(firstname: str, matric: str):
+    filtered_students = []
+
+    for student in STUDENTS:
+        if student['firstname'].casefold() == firstname.casefold() and student['matric_number'].casefold() == matric.casefold():
+            filtered_students.append(student)
+
+    if not filtered_students:
+        return {
+            'message': 'Student not Found!'
+        }
+    return filtered_students
+
+@app.get('/firstname/{firstname}')
 async def get_student_by_firstname(firstname: str):
     filtered_students = []
 
@@ -146,7 +160,7 @@ async def get_student_by_firstname(firstname: str):
     return filtered_students
 
 
-@app.get('/{matric}')
+@app.get('/matric/{matric}')
 async def get_student_by_matric(matric: str):
     filtered_students = []
 
@@ -159,18 +173,4 @@ async def get_student_by_matric(matric: str):
             'message': 'Student not Found!'
         }
     
-    return filtered_students
-
-@app.get('/{firstname}/')
-async def get_student_by_firstname_and_matric(firstname: str, matric: str):
-    filtered_students = []
-
-    for student in STUDENTS:
-        if student['firstname'].casefold() == firstname.casefold() and student['matric_number'].casefold() == matric.casefold():
-            filtered_students.append(student)
-
-    if not filtered_students:
-        return {
-            'message': 'Student not Found!'
-        }
     return filtered_students
