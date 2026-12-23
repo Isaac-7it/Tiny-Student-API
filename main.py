@@ -1,16 +1,13 @@
 from fastapi import FastAPI
-from pydantic import BaseModel
-from typing import Annotated
-
-from sqlalchemy.orm import Session
 from database import Base, engine
 import models
 
-models.Base.metadata.create_all(bind=engine)
+from router import student
 
-class StudentRequest(BaseModel):
-    pass
 app = FastAPI()
+
+models.Base.metadata.create_all(bind=engine)
+app.include_router(student.router)
 
 STUDENTS = [
     {
@@ -140,47 +137,3 @@ STUDENTS = [
         'level': '200'
     }
 ]
-
-@app.get('/{firstname}/')
-async def get_student_by_firstname_and_matric(firstname: str, matric: str):
-    filtered_students = []
-
-    for student in STUDENTS:
-        if student['firstname'].casefold() == firstname.casefold() and student['matric_number'].casefold() == matric.casefold():
-            filtered_students.append(student)
-
-    if not filtered_students:
-        return {
-            'message': 'Student not Found!'
-        }
-    return filtered_students
-
-@app.get('/firstname/{firstname}')
-async def get_student_by_firstname(firstname: str):
-    filtered_students = []
-
-    for student in STUDENTS:
-        if student['firstname'].casefold() == firstname.casefold():
-            filtered_students.append(student)
-
-    if not filtered_students:
-        return {
-            'message': 'Student not Found!'
-        }
-    return filtered_students
-
-
-@app.get('/matric/{matric}')
-async def get_student_by_matric(matric: str):
-    filtered_students = []
-
-    for student in STUDENTS:
-        if student['matric_number'].casefold() == matric.casefold():
-            filtered_students.append(student)
-
-    if not filtered_students:
-        return {
-            'message': 'Student not Found!'
-        }
-    
-    return filtered_students
