@@ -1,5 +1,11 @@
 from fastapi import FastAPI
+from pydantic import BaseModel
+from typing import Annotated
 
+
+
+class StudentRequest(BaseModel):
+    pass
 app = FastAPI()
 
 STUDENTS = [
@@ -10,7 +16,7 @@ STUDENTS = [
         'matric_number': '243563',
         'department': 'Mathematics',
         'hall': 'Independence Hall',
-        'level': '300'
+        'level': 300
     },
     {
         'firstname': 'David',
