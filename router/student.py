@@ -33,13 +33,14 @@ async def get_all_students(db: db_dependency):
 
 @router.post("/students/", status_code=status.HTTP_201_CREATED)
 async def create_student(db: db_dependency, student: StudentRequest):
-    new_student = Student(**student.model_dump())
-    db.add(new_student)
-    db.commit()
+        new_student = Student(**student.model_dump())
+        db.add(new_student)
+        db.commit()
 
 @router.get('/firstname/{firstname}', status_code=status.HTTP_200_OK)
 async def get_student_by_firstname(db: db_dependency, firstname: str):
-    student_model = db.query(Student).filter(Student.firstname.casefold() == firstname.casefold()).first()
+    q = Student.firstname
+    student_model = db.query(Student).filter(Student.firstname == firstname).first()
 
     if student_model is not None:
         return student_model
@@ -47,7 +48,7 @@ async def get_student_by_firstname(db: db_dependency, firstname: str):
 
 @router.get('/matric/{matric}', status_code=status.HTTP_200_OK)
 async def get_student_by_matric(db: db_dependency, matric: str):
-    student_model = db.query(Student).filter(Student.matric_number.casefold() == matric.casefold()).first()
+    student_model = db.query(Student).filter(Student.matric_number == matric).first()
 
     if student_model is not None:
         return student_model
