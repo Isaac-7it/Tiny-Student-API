@@ -2,7 +2,11 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 from typing import Annotated
 
+from sqlalchemy.orm import Session
+from database import Base, engine
+import models
 
+models.Base.metadata.create_all(bind=engine)
 
 class StudentRequest(BaseModel):
     pass
